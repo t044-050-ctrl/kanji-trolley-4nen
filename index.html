@@ -131,7 +131,7 @@
                     <div class="flex flex-col">
                         <span id="stage-display" class="text-xs md:text-sm font-bold text-amber-300">ステージ 1 (1/10問)</span>
                         <div class="flex items-baseline gap-1">
-                            <span class="text-xs text-gray-300">のこり</span>
+                            <span class="text-xs text-gray-300">残り</span>
                             <span id="timer" class="text-4xl md:text-5xl font-black text-yellow-300 text-shadow">5</span>
                             <span class="text-xs text-gray-300">秒</span>
                         </div>
@@ -207,7 +207,7 @@
                         <span class="inline-flex items-center justify-center px-2.5 py-0.5 bg-blue-600 text-white rounded-lg border-b-2 border-blue-800 shadow-sm text-base md:text-lg">←</span>
                         <span class="inline-flex items-center justify-center px-2.5 py-0.5 bg-red-600 text-white rounded-lg border-b-2 border-red-800 shadow-sm text-base md:text-lg">→</span>
                         <span>キーでも</span><br>
-                        <span>えらべます。</span>
+                        <span>選べます。</span>
                     </p>
                  </div>
              </div>
@@ -223,7 +223,7 @@
                  <div class="flex items-center justify-between mb-2 px-1">
                      <span id="keypad-mode-badge" class="text-xs font-extrabold text-orange-700 bg-white px-2.5 py-0.5 rounded-full border-2 border-amber-300 shadow-sm whitespace-nowrap">ひらがな</span>
                      <span id="flick-preview" class="hidden"></span>
-                     <button type="button" id="key-clear" class="px-3 py-1 bg-green-600 hover:bg-green-500 active:scale-95 text-white text-xs font-black rounded-full border-2 border-green-700 shadow-sm whitespace-nowrap">全消クリア</button>
+                     <button type="button" id="key-clear" class="px-3 py-1 bg-green-600 hover:bg-green-500 active:scale-95 text-white text-xs font-black rounded-full border-2 border-green-700 shadow-sm whitespace-nowrap">全消しクリア</button>
                  </div>
 
                  <!-- 4列グリッド（左3列：12キー、右1列：機能キー） -->
@@ -243,7 +243,7 @@
                      </button>
                      <button type="button" id="key-backspace" class="h-12 bg-orange-200 hover:bg-orange-300 active:scale-95 text-orange-950 rounded-xl border-2 border-orange-300 border-b-4 flex flex-col items-center justify-center font-black shadow-sm">
                          <span class="text-sm leading-none">⌫</span>
-                         <span class="text-[9px] font-bold leading-none mt-0.5 whitespace-nowrap">1字消す</span>
+                         <span class="text-[9px] font-bold leading-none mt-0.5 whitespace-nowrap">1字消し</span>
                      </button>
 
                      <!-- 2行目 -->
@@ -319,7 +319,7 @@
                  
                  <div class="flex items-center justify-center gap-3 mb-6 bg-white/10 px-6 py-3 rounded-2xl">
                     <p id="final-score" class="text-xl sm:text-2xl md:text-3xl font-black text-yellow-300 whitespace-nowrap"></p>
-                    <button id="screenshot-button" title="結果を画像でほぞん" class="text-2xl p-2 rounded-full bg-white/20 hover:bg-white/30 active:scale-90 transition-all">📸</button>
+                    <button id="screenshot-button" title="結果を画ぞうでほぞん" class="text-2xl p-2 rounded-full bg-white/20 hover:bg-white/30 active:scale-90 transition-all">📸</button>
                  </div>
                  
                  <div id="toast-msg" class="hidden text-sm text-green-400 font-bold mb-4 whitespace-nowrap">スクリーンショットをほぞんしました！</div>
@@ -512,7 +512,7 @@
                 nameInput.value = nameInput.value.slice(0, -1);
             }
             lastToggleKey = -1;
-            flickPreview.textContent = '1字けす';
+            flickPreview.textContent = '1字消す';
         });
 
         keySpace.addEventListener('click', () => {
@@ -524,7 +524,7 @@
         keyClear.addEventListener('click', () => {
             nameInput.value = '';
             lastToggleKey = -1;
-            flickPreview.textContent = '全しょうきょ';
+            flickPreview.textContent = '全消去';
         });
 
         keyDone.addEventListener('click', () => {
@@ -605,106 +605,106 @@
 
         // --- Game Data (Grade 4 Kanji) ---
         const rawQuestions = [
-            { kanji: '愛用', correct: 'あいよう', incorrect: 'いとよう' }, { kanji: '案内', correct: 'あんない', incorrect: 'やすない' },
-            { kanji: '以上', correct: 'いじょう', incorrect: 'もっじょう' }, { kanji: '衣服', correct: 'いふく', incorrect: 'ころもふく' },
+            { kanji: '愛用', correct: 'あいよう', incorrect: 'じゅよう' }, { kanji: '案内', correct: 'あんない', incorrect: 'やすない' },
+            { kanji: '以上', correct: 'いじょう', incorrect: 'いしょう' }, { kanji: '衣服', correct: 'いふく', incorrect: 'ころもふく' },
             { kanji: '地位', correct: 'ちい', incorrect: 'くらい' }, { kanji: '囲む', correct: 'かこむ', incorrect: 'いむ' },
-            { kanji: '印画', correct: 'いんが', incorrect: 'しるしが' }, { kanji: '英語', correct: 'えいご', incorrect: 'はなぶさご' },
-            { kanji: '栄光', correct: 'えいこう', incorrect: 'さかこう' }, { kanji: '食塩', correct: 'しょくえん', incorrect: 'しょくしお' },
-            { kanji: '一億', correct: 'いちおく', incorrect: 'いちおぐ' }, { kanji: '加減', correct: 'かげん', incorrect: 'くわげん' },
-            { kanji: '果物', correct: 'くだもの', incorrect: 'かぶつ' }, { kanji: '貨物', correct: 'かもつ', incorrect: 'たからもの' },
-            { kanji: '課題', correct: 'かだい', incorrect: 'くわだい' }, { kanji: '発芽', correct: 'はつが', incorrect: 'はつめ' },
+            { kanji: '印画', correct: 'いんが', incorrect: 'いんか' }, { kanji: '英語', correct: 'えいご', incorrect: 'えーご' },
+            { kanji: '栄光', correct: 'えいこう', incorrect: 'ええこう' }, { kanji: '食塩', correct: 'しょくえん', incorrect: 'しょくしお' },
+            { kanji: '一億', correct: 'いちおく', incorrect: 'いちおぐ' }, { kanji: '加減', correct: 'かげん', incorrect: 'かけん' },
+            { kanji: '果物', correct: 'くだもの', incorrect: 'かもの' }, { kanji: '貨物', correct: 'かもつ', incorrect: 'たからもの' },
+            { kanji: '課題', correct: 'かだい', incorrect: 'くだい' }, { kanji: '発芽', correct: 'はつが', incorrect: 'はつめ' },
             { kanji: '年賀', correct: 'ねんが', incorrect: 'ねんか' }, { kanji: '改心', correct: 'かいしん', incorrect: 'あらたしん' },
-            { kanji: '機械', correct: 'きかい', incorrect: 'かせかい' }, { kanji: '公害', correct: 'こうがい', incorrect: 'こうかい' },
-            { kanji: '市街', correct: 'しがい', incorrect: 'いちまち' }, { kanji: '各自', correct: 'かくじ', incorrect: 'おのおのじ' },
-            { kanji: '覚える', correct: 'おぼえる', incorrect: 'かくえる' }, { kanji: '完成', correct: 'かんせい', incorrect: 'がんせい' },
-            { kanji: '官庁', correct: 'かんちょう', incorrect: 'がんちょう' }, { kanji: '血管', correct: 'けっかん', incorrect: 'けっくだ' },
-            { kanji: '観察', correct: 'かんさつ', incorrect: 'みさつ' }, { kanji: '関心', correct: 'かんしん', incorrect: 'せきしん' },
-            { kanji: '念願', correct: 'ねんがん', incorrect: 'ねんねが' }, { kanji: '希望', correct: 'きぼう', incorrect: 'まれぼう' },
-            { kanji: '季節', correct: 'きせつ', incorrect: 'ぎせつ' }, { kanji: '世紀', correct: 'せいき', incorrect: 'きき' },
-            { kanji: '喜び', correct: 'よろこび', incorrect: 'きび' }, { kanji: '国旗', correct: 'こっき', incorrect: 'こくはた' },
-            { kanji: '食器', correct: 'しょっき', incorrect: 'しょくうつわ' }, { kanji: '機会', correct: 'きかい', incorrect: 'はたかい' },
-            { kanji: '議長', correct: 'ぎちょう', incorrect: 'きちょう' }, { kanji: '要求', correct: 'ようきゅう', incorrect: 'もときゅう' },
-            { kanji: '号泣', correct: 'ごうきゅう', incorrect: 'さけな' }, { kanji: '給食', correct: 'きゅうしょく', incorrect: 'たましょく' },
+            { kanji: '機械', correct: 'きかい', incorrect: 'ましん' }, { kanji: '公害', correct: 'こうがい', incorrect: 'こうかい' },
+            { kanji: '市街', correct: 'しがい', incorrect: 'しまち' }, { kanji: '各自', correct: 'かくじ', incorrect: 'かくし' },
+            { kanji: '覚える', correct: 'おぼえる', incorrect: 'おほえる' }, { kanji: '完成', correct: 'かんせい', incorrect: 'がんせい' },
+            { kanji: '官庁', correct: 'かんちょう', incorrect: 'がんちょう' }, { kanji: '血管', correct: 'けっかん', incorrect: 'けつかん' },
+            { kanji: '観察', correct: 'かんさつ', incorrect: 'がんさつ' }, { kanji: '関心', correct: 'かんしん', incorrect: 'せきしん' },
+            { kanji: '念願', correct: 'ねんがん', incorrect: 'ねんが' }, { kanji: '希望', correct: 'きぼう', incorrect: 'ぬのぼう' },
+            { kanji: '季節', correct: 'きせつ', incorrect: 'きぜつ' }, { kanji: '世紀', correct: 'せいき', incorrect: 'よき' },
+            { kanji: '喜び', correct: 'よろこび', incorrect: 'きび' }, { kanji: '国旗', correct: 'こっき', incorrect: 'くにはた' },
+            { kanji: '食器', correct: 'しょっき', incorrect: 'しょつき' }, { kanji: '機会', correct: 'きかい', incorrect: 'ちゃんす' },
+            { kanji: '議長', correct: 'ぎちょう', incorrect: 'きちょう' }, { kanji: '要求', correct: 'ようきゅう', incorrect: 'ようきゆう' },
+            { kanji: '号泣', correct: 'ごうきゅう', incorrect: 'わんわん' }, { kanji: '給食', correct: 'きゅうしょく', incorrect: 'はらぺこ' },
             { kanji: '挙手', correct: 'きょしゅ', incorrect: 'あげしゅ' }, { kanji: '漁船', correct: 'ぎょせん', incorrect: 'りょうせん' },
-            { kanji: '協力', correct: 'きょうりょく', incorrect: 'きょりょく' }, { kanji: '共通', correct: 'きょうつう', incorrect: 'ともつう' },
-            { kanji: '鏡台', correct: 'きょうだい', incorrect: 'かがみだい' }, { kanji: '競争', correct: 'きょうそう', incorrect: 'きそそう' },
-            { kanji: '北極', correct: 'ほっきょく', incorrect: 'きたきわ' }, { kanji: '訓読み', correct: 'くんよみ', incorrect: 'おしよみ' },
-            { kanji: '軍人', correct: 'ぐんじん', incorrect: 'いくさじん' }, { kanji: '郡部', correct: 'ぐんぶ', incorrect: 'こおりぶ' },
-            { kanji: '模型', correct: 'もけい', incorrect: 'もかた' }, { kanji: '直径', correct: 'ちょっけい', incorrect: 'ちょくみち' },
-            { kanji: '景色', correct: 'けしき', incorrect: 'げしき' }, { kanji: '芸術', correct: 'げいじゅつ', incorrect: 'げいじゅつ' },
-            { kanji: '欠点', correct: 'けってん', incorrect: 'かてん' }, { kanji: '結束', correct: 'けっそく', incorrect: 'むすそく' },
-            { kanji: '健康', correct: 'けんこう', incorrect: 'すここう' }, { kanji: '建設', correct: 'けんせつ', incorrect: 'たせつ' },
-            { kanji: '実験', correct: 'じっけん', incorrect: 'ためけん' }, { kanji: '固定', correct: 'こてい', incorrect: 'かたてい' },
-            { kanji: '成功', correct: 'せいこう', incorrect: 'いさおこう' }, { kanji: '天候', correct: 'てんこう', incorrect: 'てんそうろう' },
-            { kanji: '航海', correct: 'こうかい', incorrect: 'ごうかい' }, { kanji: '健康', correct: 'けんこう', incorrect: 'けんごう' },
-            { kanji: '報告', correct: 'ほうこく', incorrect: 'つげこく' }, { kanji: '差別', correct: 'さべつ', incorrect: 'ざべつ' },
-            { kanji: '野菜', correct: 'やさい', incorrect: 'やな' }, { kanji: '最高', correct: 'さいこう', incorrect: 'もっともこう' },
-            { kanji: '材料', correct: 'ざいりょう', incorrect: 'さいりょう' }, { kanji: '昨日', correct: 'さくじつ', incorrect: 'きのう' },
-            { kanji: '印刷', correct: 'いんさつ', incorrect: 'いんす' }, { kanji: '警察', correct: 'けいさつ', incorrect: 'けいざつ' },
-            { kanji: '改札', correct: 'かいさつ', incorrect: 'かいふだ' }, { kanji: '小皿', correct: 'こざら', incorrect: 'こさら' },
-            { kanji: '参加', correct: 'さんか', incorrect: 'まいか' }, { kanji: '生産', correct: 'せいさん', incorrect: 'せいう' },
-            { kanji: '散歩', correct: 'さんぽ', incorrect: 'ちるぽ' }, { kanji: '残念', correct: 'ざんねん', incorrect: 'のこねん' },
-            { kanji: '武士', correct: 'ぶし', incorrect: 'ぶじ' }, { kanji: '氏名', correct: 'しめい', incorrect: 'うじめい' },
-            { kanji: '歴史', correct: 'れきし', incorrect: 'れきじ' }, { kanji: '司会', correct: 'しかい', incorrect: 'つかさかい' },
-            { kanji: '試食', correct: 'ししょく', incorrect: 'こころしょく' }, { kanji: '児童', correct: 'じどう', incorrect: 'こどう' },
-            { kanji: '政治', correct: 'せいじ', incorrect: 'せいおさ' }, { kanji: '辞退', correct: 'じたい', incorrect: 'やたい' },
-            { kanji: '失礼', correct: 'しつれい', incorrect: 'うしなれい' }, { kanji: '借用', correct: 'しゃくよう', incorrect: 'かよう' },
-            { kanji: '種類', correct: 'しゅるい', incorrect: 'たねるい' }, { kanji: '一周', correct: 'いっしゅう', incorrect: 'ひとまわ' },
+            { kanji: '協力', correct: 'きょうりょく', incorrect: 'きょりょく' }, { kanji: '共通', correct: 'きょうつう', incorrect: 'きようつう' },
+            { kanji: '鏡台', correct: 'きょうだい', incorrect: 'かがみだい' }, { kanji: '競争', correct: 'きょうそう', incorrect: 'きそう' },
+            { kanji: '北極', correct: 'ほっきょく', incorrect: 'きたきょく' }, { kanji: '訓読み', correct: 'くんよみ', incorrect: 'くんどく' },
+            { kanji: '軍人', correct: 'ぐんじん', incorrect: 'ぐんにん' }, { kanji: '郡部', correct: 'ぐんぶ', incorrect: 'むれぶ' },
+            { kanji: '模型', correct: 'もけい', incorrect: 'もかた' }, { kanji: '直径', correct: 'ちょっけい', incorrect: 'ちょくけい' },
+            { kanji: '景色', correct: 'けしき', incorrect: 'けいろ' }, { kanji: '芸術', correct: 'げいじゅつ', incorrect: 'げいじゅつ' },
+            { kanji: '欠点', correct: 'けってん', incorrect: 'かてん' }, { kanji: '結束', correct: 'けっそく', incorrect: 'けつそく' },
+            { kanji: '健康', correct: 'けんこう', incorrect: 'かんさつ' }, { kanji: '建設', correct: 'けんせつ', incorrect: 'たちせつ' },
+            { kanji: '実験', correct: 'じっけん', incorrect: 'じつけん' }, { kanji: '固定', correct: 'こてい', incorrect: 'かたてい' },
+            { kanji: '成功', correct: 'せいこう', incorrect: 'せえこう' }, { kanji: '天候', correct: 'てんこう', incorrect: 'てんごう' },
+            { kanji: '航海', correct: 'こうかい', incorrect: 'ごうかい' }, { kanji: '健康', correct: 'けんこう', incorrect: 'だいいち' },
+            { kanji: '報告', correct: 'ほうこく', incorrect: 'ほおこく' }, { kanji: '差別', correct: 'さべつ', incorrect: 'ざべつ' },
+            { kanji: '野菜', correct: 'やさい', incorrect: 'のさい' }, { kanji: '最高', correct: 'さいこう', incorrect: 'べりぐ' },
+            { kanji: '材料', correct: 'ざいりょう', incorrect: 'さいりょう' }, { kanji: '昨日', correct: 'きのう', incorrect: 'さのう' },
+            { kanji: '印刷', correct: 'いんさつ', incorrect: 'いんすた' }, { kanji: '警察', correct: 'けいさつ', incorrect: 'けいざつ' },
+            { kanji: '改札', correct: 'かいさつ', incorrect: 'かいざつ' }, { kanji: '小皿', correct: 'こざら', incorrect: 'こさら' },
+            { kanji: '参加', correct: 'さんか', incorrect: 'まいか' }, { kanji: '生産', correct: 'せいさん', incorrect: 'せいざん' },
+            { kanji: '散歩', correct: 'さんぽ', incorrect: 'てくてく' }, { kanji: '残念', correct: 'ざんねん', incorrect: 'さんねん' },
+            { kanji: '武士', correct: 'ぶし', incorrect: 'ぶじ' }, { kanji: '氏名', correct: 'しめい', incorrect: 'なまえ' },
+            { kanji: '歴史', correct: 'れきし', incorrect: 'れきじ' }, { kanji: '司会', correct: 'しかい', incorrect: 'しあい' },
+            { kanji: '試食', correct: 'ししょく', incorrect: 'したべ' }, { kanji: '児童', correct: 'じどう', incorrect: 'こどう' },
+            { kanji: '政治', correct: 'せいじ', incorrect: 'せいし' }, { kanji: '辞退', correct: 'じたい', incorrect: 'やたい' },
+            { kanji: '失礼', correct: 'しつれい', incorrect: 'しっれい' }, { kanji: '借用', correct: 'しゃくよう', incorrect: 'しやくよう' },
+            { kanji: '種類', correct: 'しゅるい', incorrect: 'たねるい' }, { kanji: '一周', correct: 'いっしゅう', incorrect: 'いちしゅう' },
             { kanji: '祝日', correct: 'しゅくじつ', incorrect: 'いわいび' }, { kanji: '順調', correct: 'じゅんちょう', incorrect: 'しゅんちょう' },
             { kanji: '最初', correct: 'さいしょ', incorrect: 'さいはつ' }, { kanji: '松林', correct: 'まつばやし', incorrect: 'しょうりん' },
-            { kanji: '笑顔', correct: 'えがお', incorrect: 'しょうがお' }, { kanji: '合唱', correct: 'がっしょう', incorrect: 'がっとな' },
-            { kanji: '焼失', correct: 'しょうしつ', incorrect: 'やしつ' }, { kanji: '昭和', correct: 'しょうわ', incorrect: 'じょうわ' },
-            { kanji: '消火', correct: 'しょうか', incorrect: 'きか' }, { kanji: '商品', correct: 'しょうひん', incorrect: 'あきないひん' },
-            { kanji: '第一章', correct: 'だいいっしょう', incorrect: 'だいいちじょう' }, { kanji: '受賞', correct: 'じゅしょう', incorrect: 'じゅじょう' },
-            { kanji: '大臣', correct: 'だいじん', incorrect: 'おおおみ' }, { kanji: '信用', correct: 'しんよう', incorrect: 'じんよう' },
-            { kanji: '成長', correct: 'せいちょう', incorrect: 'なちょう' }, { kanji: '反省', correct: 'はんせい', incorrect: 'はぶせい' },
-            { kanji: '清流', correct: 'せいりゅう', incorrect: 'きよりゅう' }, { kanji: '静か', correct: 'しずか', incorrect: 'せいか' },
+            { kanji: '笑顔', correct: 'えがお', incorrect: 'すまいる' }, { kanji: '合唱', correct: 'がっしょう', incorrect: 'がつしよう' },
+            { kanji: '焼失', correct: 'しょうしつ', incorrect: 'やけしつ' }, { kanji: '昭和', correct: 'しょうわ', incorrect: 'じょうわ' },
+            { kanji: '消火', correct: 'しょうか', incorrect: 'けしび' }, { kanji: '商品', correct: 'しょうひん', incorrect: 'しょうしな' },
+            { kanji: '第一章', correct: 'だいいっしょう', incorrect: 'だいいちしょう' }, { kanji: '受賞', correct: 'じゅしょう', incorrect: 'じゅじょう' },
+            { kanji: '大臣', correct: 'だいじん', incorrect: 'おおじん' }, { kanji: '信用', correct: 'しんよう', incorrect: 'じんよう' },
+            { kanji: '成長', correct: 'せいちょう', incorrect: 'ぐ～ん' }, { kanji: '反省', correct: 'はんせい', incorrect: 'はんぜい' },
+            { kanji: '清流', correct: 'せいりゅう', incorrect: 'せいりゆう' }, { kanji: '静か', correct: 'しずか', incorrect: 'きよか' },
             { kanji: '議席', correct: 'ぎせき', incorrect: 'ぎぜき' }, { kanji: '面積', correct: 'めんせき', incorrect: 'めんつ' },
-            { kanji: '骨折', correct: 'こっせつ', incorrect: 'こつお' }, { kanji: '季節', correct: 'きせつ', incorrect: 'きふし' },
-            { kanji: '小説', correct: 'しょうせつ', incorrect: 'しょうと' }, { kanji: '浅瀬', correct: 'あさせ', incorrect: 'せんせ' },
-            { kanji: '戦争', correct: 'せんそう', incorrect: 'いくさそう' }, { kanji: '選挙', correct: 'せんきょ', incorrect: 'えらきょ' },
-            { kanji: '当然', correct: 'とうぜん', incorrect: 'とうしか' }, { kanji: '競争', correct: 'きょうそう', incorrect: 'きょうあらそ' },
-            { kanji: '倉庫', correct: 'そうこ', incorrect: 'くらこ' }, { kanji: '巣立ち', correct: 'すだち', incorrect: 'そうだち' },
-            { kanji: '結束', correct: 'けっそく', incorrect: 'たばそく' }, { kanji: '側面', correct: 'そくめん', incorrect: 'かわめん' },
-            { kanji: '連続', correct: 'れんぞく', incorrect: 'れんつづ' }, { kanji: '卒業', correct: 'そつぎょう', incorrect: 'そっぎょう' },
+            { kanji: '骨折', correct: 'こっせつ', incorrect: 'ほねぼき' }, { kanji: '季節', correct: 'きせつ', incorrect: 'きぶし' },
+            { kanji: '小説', correct: 'しょうせつ', incorrect: 'こせつ' }, { kanji: '浅瀬', correct: 'あさせ', incorrect: 'あさぜ' },
+            { kanji: '戦争', correct: 'せんそう', incorrect: 'せんぞう' }, { kanji: '選挙', correct: 'せんきょ', incorrect: 'せんきよ' },
+            { kanji: '当然', correct: 'とうぜん', incorrect: 'とうせん' }, { kanji: '競争', correct: 'きょうそう', incorrect: 'きょうぞう' },
+            { kanji: '倉庫', correct: 'そうこ', incorrect: 'くらこ' }, { kanji: '巣立ち', correct: 'すだち', incorrect: 'すたち' },
+            { kanji: '結束', correct: 'けっそく', incorrect: 'たばそく' }, { kanji: '側面', correct: 'そくめん', incorrect: 'そくわん' },
+            { kanji: '連続', correct: 'れんぞく', incorrect: 'れんそく' }, { kanji: '卒業', correct: 'そつぎょう', incorrect: 'そっぎょう' },
             { kanji: '子孫', correct: 'しそん', incorrect: 'こまご' }, { kanji: '地帯', correct: 'ちたい', incorrect: 'ちおび' },
             { kanji: '隊長', correct: 'たいちょう', incorrect: 'だいちょう' }, { kanji: '発達', correct: 'はったつ', incorrect: 'はったち' },
-            { kanji: '単語', correct: 'たんご', incorrect: 'ひとえご' }, { kanji: '位置', correct: 'いち', incorrect: 'おち' },
-            { kanji: '貯水', correct: 'ちょすい', incorrect: 'たすい' }, { kanji: '腸', correct: 'ちょう', incorrect: 'はらわた' },
-            { kanji: '低気圧', correct: 'ていきあつ', incorrect: 'ひくきあつ' }, { kanji: '海底', correct: 'かいてい', incorrect: 'うみそこ' },
+            { kanji: '単語', correct: 'たんご', incorrect: 'たんこ' }, { kanji: '位置', correct: 'いち', incorrect: 'いさ' },
+            { kanji: '貯水', correct: 'ちょすい', incorrect: 'ちょみず' }, { kanji: '腸', correct: 'ちょう', incorrect: 'ちょ' },
+            { kanji: '低気圧', correct: 'ていきあつ', incorrect: 'てえきあつ' }, { kanji: '海底', correct: 'かいてい', incorrect: 'うみそこ' },
             { kanji: '停車', correct: 'ていしゃ', incorrect: 'としゃ' }, { kanji: '目的', correct: 'もくてき', incorrect: 'めまと' },
             { kanji: '辞典', correct: 'じてん', incorrect: 'じでん' }, { kanji: '伝説', correct: 'でんせつ', incorrect: 'つたせつ' },
-            { kanji: '徒歩', correct: 'とほ', incorrect: 'いたずらほ' }, { kanji: '努力', correct: 'どりょく', incorrect: 'つとりょく' },
-            { kanji: '電灯', correct: 'でんとう', incorrect: 'でんひ' }, { kanji: '公会堂', correct: 'こうかいどう', incorrect: 'こうかいとう' },
-            { kanji: '労働', correct: 'ろうどう', incorrect: 'ろうはたら' }, { kanji: '特技', correct: 'とくぎ', incorrect: 'どくぎ' },
-            { kanji: '得点', correct: 'とくてん', incorrect: 'えとくてん' }, { kanji: '届ける', correct: 'とどける', incorrect: 'とどけける' },
-            { kanji: '困難', correct: 'こんなん', incorrect: 'こんなんむずか' }, { kanji: '牛乳', correct: 'ぎゅうにゅう', incorrect: 'ぎゅうちち' },
-            { kanji: '確認', correct: 'かくにん', incorrect: 'かくみと' }, { kanji: '熱心', correct: 'ねっしん', incorrect: 'あつしん' },
-            { kanji: '記念', correct: 'きねん', incorrect: 'きれん' }, { kanji: '敗北', correct: 'はいぼく', incorrect: 'やぶぼく' },
+            { kanji: '徒歩', correct: 'とほ', incorrect: 'とあるき' }, { kanji: '努力', correct: 'どりょく', incorrect: 'どりき' },
+            { kanji: '電灯', correct: 'でんとう', incorrect: 'てんとう' }, { kanji: '公会堂', correct: 'こうかいどう', incorrect: 'こおかいどう' },
+            { kanji: '労働', correct: 'ろうどう', incorrect: 'ろうとう' }, { kanji: '特技', correct: 'とくぎ', incorrect: 'とくわざ' },
+            { kanji: '得点', correct: 'とくてん', incorrect: 'えてん' }, { kanji: '届ける', correct: 'とどける', incorrect: 'ととける' },
+            { kanji: '困難', correct: 'こんなん', incorrect: 'むずっ' }, { kanji: '牛乳', correct: 'ぎゅうにゅう', incorrect: 'うしみるく' },
+            { kanji: '確認', correct: 'かくにん', incorrect: 'かくみん' }, { kanji: '熱心', correct: 'ねっしん', incorrect: 'あつしん' },
+            { kanji: '記念', correct: 'きねん', incorrect: 'きれん' }, { kanji: '敗北', correct: 'はいぼく', incorrect: 'はいほく' },
             { kanji: '梅林', correct: 'ばいりん', incorrect: 'うめばやし' }, { kanji: '博学', correct: 'はくがく', incorrect: 'ばくがく' },
-            { kanji: '白飯', correct: 'はくはん', incorrect: 'しろめし' }, { kanji: '費用', correct: 'ひよう', incorrect: 'ついよう' },
-            { kanji: '飛行', correct: 'ひこう', incorrect: 'とこう' }, { kanji: '必要', correct: 'ひつよう', incorrect: 'かならよう' },
+            { kanji: '白飯', correct: 'はくはん', incorrect: 'はくめし' }, { kanji: '費用', correct: 'ひよう', incorrect: 'ぴよう' },
+            { kanji: '飛行', correct: 'ひこう', incorrect: 'とこう' }, { kanji: '必要', correct: 'ひつよう', incorrect: 'ぴつよう' },
             { kanji: '目標', correct: 'もくひょう', incorrect: 'めしるべ' }, { kanji: '不運', correct: 'ふうん', incorrect: 'ぶうん' },
             { kanji: '交付', correct: 'こうふ', incorrect: 'こうつ' }, { kanji: '夫妻', correct: 'ふさい', incorrect: 'おっとさい' },
             { kanji: '大阪府', correct: 'おおさかふ', incorrect: 'おおさかぷ' }, { kanji: '副食', correct: 'ふくしょく', incorrect: 'そしょく' },
-            { kanji: '小麦粉', correct: 'こむぎこ', incorrect: 'こむぎふん' }, { kanji: '兵士', correct: 'へいし', incorrect: 'つわものし' },
-            { kanji: '特別', correct: 'とくべつ', incorrect: 'とくわか' }, { kanji: '近辺', correct: 'きんぺん', incorrect: 'ちかあた' },
-            { kanji: '変化', correct: 'へんか', incorrect: 'かか' }, { kanji: '便利', correct: 'べんり', incorrect: 'たよりり' },
-            { kanji: '包装', correct: 'ほうそう', incorrect: 'つつそう' }, { kanji: '法律', correct: 'ほうりつ', incorrect: 'のりりつ' },
-            { kanji: '希望', correct: 'きぼう', incorrect: 'きのぞ' }, { kanji: '牧場', correct: 'ぼくじょう', incorrect: 'まきば' },
-            { kanji: '月末', correct: 'げつまつ', incorrect: 'つきすえ' }, { kanji: '満員', correct: 'まんいん', incorrect: 'みいん' },
-            { kanji: '未来', correct: 'みらい', incorrect: 'いまらい' }, { kanji: '山脈', correct: 'さんみゃく', incorrect: 'さん먀く' },
-            { kanji: '国民', correct: 'こくみん', incorrect: 'こくたみ' }, { kanji: '無事', correct: 'ぶじ', incorrect: 'むじ' },
-            { kanji: '予約', correct: 'よやく', incorrect: 'よやぐ' }, { kanji: '勇気', correct: 'ゆうき', incorrect: 'いさき' },
-            { kanji: '要点', correct: 'ようてん', incorrect: 'いてん' }, { kanji: '養分', correct: 'ようぶん', incorrect: 'やしなぶん' },
-            { kanji: '入浴', correct: 'にゅうよく', incorrect: 'いりあ' }, { kanji: '利用', correct: 'りよう', incorrect: 'きよう' },
-            { kanji: '陸上', correct: 'りくじょう', incorrect: 'ろくじょう' }, { kanji: '良好', correct: 'りょうこう', incorrect: 'よこう' },
-            { kanji: '料金', correct: 'りょうきん', incorrect: 'りょきん' }, { kanji: '計量', correct: 'けいりょう', incorrect: 'けいはか' },
-            { kanji: '車輪', correct: 'しゃりん', incorrect: 'くるまわ' }, { kanji: '種類', correct: 'しゅるい', incorrect: 'たぐいるい' },
-            { kanji: '命令', correct: 'めいれい', incorrect: 'めいれ' }, { kanji: '例外', correct: 'れいがい', incorrect: 'たとがい' },
-            { kanji: '冷凍', correct: 'れいとう', incorrect: 'ひとう' }, { kanji: '歴史', correct: 'れきし', incorrect: 'れっし' },
-            { kanji: '連絡', correct: 'れんらく', incorrect: 'つらく' }, { kanji: '老人', correct: 'ろうじん', incorrect: 'おじん' },
-            { kanji: '苦労', correct: 'くろう', incorrect: 'くねぎら' }, { kanji: '記録', correct: 'きろく', incorrect: 'きしる' }
+            { kanji: '小麦粉', correct: 'こむぎこ', incorrect: 'こむぎこな' }, { kanji: '兵士', correct: 'へいし', incorrect: 'へえし' },
+            { kanji: '特別', correct: 'とくべつ', incorrect: 'とくへつ' }, { kanji: '近辺', correct: 'きんぺん', incorrect: 'きんへん' },
+            { kanji: '変化', correct: 'へんか', incorrect: 'へんが' }, { kanji: '便利', correct: 'べんり', incorrect: 'へんり' },
+            { kanji: '包装', correct: 'ほうそう', incorrect: 'つつみそう' }, { kanji: '法律', correct: 'ほうりつ', incorrect: 'ほおりつ' },
+            { kanji: '希望', correct: 'きぼう', incorrect: 'きのぞ' }, { kanji: '牧場', correct: 'ぼくじょう', incorrect: 'まきぼ' },
+            { kanji: '月末', correct: 'げつまつ', incorrect: 'つきまつ' }, { kanji: '満員', correct: 'まんいん', incorrect: 'まあいん' },
+            { kanji: '未来', correct: 'みらい', incorrect: 'みき' }, { kanji: '山脈', correct: 'さんみゃく', incorrect: 'さんみやく' },
+            { kanji: '国民', correct: 'こくみん', incorrect: 'こくひん' }, { kanji: '無事', correct: 'ぶじ', incorrect: 'むじ' },
+            { kanji: '予約', correct: 'よやく', incorrect: 'よやぐ' }, { kanji: '勇気', correct: 'ゆうき', incorrect: 'ゆーき' },
+            { kanji: '要点', correct: 'ようてん', incorrect: 'よてん' }, { kanji: '養分', correct: 'ようぶん', incorrect: 'ようぷん' },
+            { kanji: '入浴', correct: 'にゅうよく', incorrect: 'にゆうよく' }, { kanji: '利用', correct: 'りよう', incorrect: 'りょう' },
+            { kanji: '陸上', correct: 'りくじょう', incorrect: 'ろくじょう' }, { kanji: '良好', correct: 'りょうこう', incorrect: 'よしすき' },
+            { kanji: '料金', correct: 'りょうきん', incorrect: 'りょきん' }, { kanji: '計量', correct: 'けいりょう', incorrect: 'けいりよう' },
+            { kanji: '車輪', correct: 'しゃりん', incorrect: 'くるまわ' }, { kanji: '種類', correct: 'しゅるい', incorrect: 'しるい' },
+            { kanji: '命令', correct: 'めいれい', incorrect: 'いのちれ' }, { kanji: '例外', correct: 'れいがい', incorrect: 'れえがい' },
+            { kanji: '冷凍', correct: 'れいとう', incorrect: 'つめてぇ' }, { kanji: '歴史', correct: 'れきし', incorrect: 'れっし' },
+            { kanji: '連絡', correct: 'れんらく', incorrect: 'らんれく' }, { kanji: '老人', correct: 'ろうじん', incorrect: 'おじん' },
+            { kanji: '苦労', correct: 'くろう', incorrect: 'ぐろう' }, { kanji: '記録', correct: 'きろく', incorrect: 'きらく' }
         ];
 
         // 重複する漢字を除外し、全問題が一巡するまで同じ問題が出ないようにする
@@ -1277,7 +1277,7 @@
                 progress: 0
             };
 
-            bonusFeedbackText.textContent = '🐵 猿が乗った！2ばい！';
+            bonusFeedbackText.textContent = '🐵 猿が乗った！2倍！';
             bonusFeedback.style.left = `${clientX}px`;
             bonusFeedback.style.top = `${clientY}px`;
             bonusFeedback.classList.remove('hidden', 'bonus-pop');
@@ -1323,7 +1323,7 @@
             };
 
             if (showToast) {
-                bonusFeedbackText.textContent = '🐵 5問たっせい！森へもどった！';
+                bonusFeedbackText.textContent = '🐵 5問達成！猿は森へ！';
                 bonusFeedback.style.left = '50%';
                 bonusFeedback.style.top = '30%';
                 bonusFeedback.classList.remove('hidden', 'bonus-pop');
@@ -1757,7 +1757,7 @@
         }
 
         function updateMoneyUI() {
-            moneyDisplay.textContent = `もち金: ${money.toLocaleString()}円`;
+            moneyDisplay.textContent = `所持金: ${money.toLocaleString()}円`;
             walletBreakdown.innerHTML = '';
 
             let rem = money;
@@ -2158,7 +2158,7 @@
             
             const now = new Date();
             datetimeDisplay.textContent = `${now.getFullYear()}/${String(now.getMonth()+1).padStart(2,'0')}/${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
-            finalScore.textContent = `かくとく: ${money.toLocaleString()}円`;
+            finalScore.textContent = `獲得賞金: ${money.toLocaleString()}円`;
 
             endMessage.textContent = 'GAME OVER';
             endMessage.className = 'text-4xl sm:text-5xl md:text-6xl font-extrabold mb-4 text-shadow text-red-500 tracking-wider text-center whitespace-nowrap';
@@ -2168,7 +2168,7 @@
 
             if (gameOverCount === 1) {
                 // 1回目のゲームオーバー：無料・所持金そのまま復活
-                restartButton.textContent = 'ふっかつできるけど、どーする？';
+                restartButton.textContent = 'ふっ活できるけど、どーする？';
                 quitButton.textContent = 'やめとく';
                 quitButton.classList.remove('hidden');
                 restartButton.onclick = () => {
@@ -2176,7 +2176,7 @@
                 };
             } else if (money >= 1000) {
                 // 2回目以降のゲームオーバー（所持金1,000円以上）：1,000円課金して復活
-                restartButton.textContent = '1000円でふっかつできるけど、どーする？';
+                restartButton.textContent = '1000円でふっ活できるけど、どーする？';
                 quitButton.textContent = 'やめとく';
                 quitButton.classList.remove('hidden');
                 restartButton.onclick = () => {
@@ -2185,7 +2185,7 @@
                 };
             } else {
                 // 2回目以降のゲームオーバー（所持金1,000円未満）：最初から再挑戦
-                restartButton.textContent = 'もういちどちょうせんしよう';
+                restartButton.textContent = 'もう一度挑戦しよう';
                 quitButton.textContent = 'やめとく';
                 quitButton.classList.remove('hidden');
                 restartButton.onclick = () => startGame(false);
